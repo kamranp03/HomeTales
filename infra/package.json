@@ -1,0 +1,16 @@
+{
+  "name": "@hometales/infra",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc -p .",
+    "synth": "cdk synth --quiet",
+    "deploy": "cdk deploy --outputs-file cdk-outputs.json"
+  },
+  "dependencies": {
+    "aws-cdk-lib": "2.279.0",
+    "constructs": "10.8.1"
+  },
+  "devDependencies": { "aws-cdk": "2.1151.0" }
+}
