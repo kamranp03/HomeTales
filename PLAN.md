@@ -130,6 +130,7 @@ hometales/
   packages/shared/src/
     models.ts            # Zod schemas and types
     messages.ts          # WebSocket messages
+    http.ts              # HTTP request and response bodies
     scoring.ts           # pure functions
     game.ts              # pure state machine
     fixtures/deshmukh.ts # sample family
@@ -139,6 +140,7 @@ hometales/
     pipeline/            # startTranscription, generateQuestion
     lib/                 # db, s3, broadcast, auth
   infra/                 # AWS CDK app
+  scripts/               # smoke tests, seeding
 ```
 
 ---
@@ -163,6 +165,8 @@ These versions were installed, type-checked and bundled together on 17 Dec 2026 
 | AI agent | @strands-agents/sdk | 1.29.0 (needs Node 22+) |
 | AWS setup | aws-cdk-lib, constructs, aws-cdk | 2.279.0, 10.8.1, 2.1151.0 |
 | Tests | vitest, @playwright/test | 5.1.2, 1.66.0 |
+| AWS clients (approved 17 Dec) | @aws-sdk/client-s3, @aws-sdk/client-transcribe; later phases: DynamoDB, S3 presigner, API Gateway Management | 3.1192.0 |
+| Build and types (approved 17 Dec) | @vitejs/plugin-react; @types/node, react, react-dom, three, howler, aws-lambda | 6.3.1; see `package.json` files |
 
 Pin exact versions and commit `package-lock.json`.
 
@@ -283,23 +287,23 @@ Agree on `packages/shared` together at the end of Phase 0. After that, tell ever
 **By hand**
 - [ ] Every teammate is student-verified on AWS Builder Center
 - [ ] Deadline checked on the submission form
-- [ ] Public GitHub repo created
+- [x] Public GitHub repo created
 - [ ] AWS account ready, with a budget alert
 - [ ] Bedrock model chosen and enabled. See options with `aws bedrock list-inference-profiles --region <region>`
 
 **Build**
-- [ ] npm workspaces with the folders from section 3 and the pinned versions from section 4
-- [ ] Scripts: `dev`, `check` (types + unit tests), `build`, `deploy`
-- [ ] `CLAUDE.md` under 40 lines, `.gitignore`, `.env.example`, `CREDITS.md`
-- [ ] All Zod models and messages from sections 5 and 6
-- [ ] `fixtures/deshmukh.ts` from section 8
-- [ ] CDK stack: table (with TTL), private bucket with CORS, HTTP API, WebSocket API, hello-world Lambdas
-- [ ] `scripts/smoke-bedrock.ts`: a Strands agent returns a typed object
-- [ ] `scripts/smoke-transcribe.ts`: one short Marathi or Hindi clip becomes text
-- [ ] Web app deployed on Amplify with SPA redirects
+- [x] npm workspaces with the folders from section 3 and the pinned versions from section 4
+- [x] Scripts: `dev`, `check` (types + unit tests), `build`, `deploy`
+- [x] `CLAUDE.md` under 40 lines, `.gitignore`, `.env.example`, `CREDITS.md`
+- [x] All Zod models and messages from sections 5 and 6
+- [x] `fixtures/deshmukh.ts` from section 8
+- [x] CDK stack: table (with TTL), private bucket with CORS, HTTP API, WebSocket API, hello-world Lambdas (synthesised and unit-tested; **not deployed yet**)
+- [ ] `scripts/smoke-bedrock.ts`: a Strands agent returns a typed object (written; needs AWS access to run)
+- [ ] `scripts/smoke-transcribe.ts`: one short Marathi or Hindi clip becomes text (written; needs AWS access to run)
+- [ ] Web app deployed on Amplify with SPA redirects (`amplify.yml` and README steps ready)
 
 **Done when**
-- [ ] `npm run check` passes
+- [x] `npm run check` passes
 - [ ] The web page opens over HTTPS on a real phone
 - [ ] Both smoke scripts print a real result
 
