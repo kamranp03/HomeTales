@@ -1,0 +1,11 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-night: #1a1320;
+  --color-lamp: #f4b860;
+  --color-cream: #fff4e2;
+}
+
+body {
+  @apply bg-night text-cream min-h-dvh text-lg antialiased;
+}

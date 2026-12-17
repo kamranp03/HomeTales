@@ -1,0 +1,15 @@
+version: 1
+frontend:
+  phases:
+    preBuild:
+      commands:
+        - nvm install 22
+        - nvm use 22
+        - npm ci
+    build:
+      commands:
+        - npm run build -w @hometales/web
+  artifacts:
+    baseDirectory: apps/web/dist
+    files:
+      - '**/*'
