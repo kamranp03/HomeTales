@@ -1,0 +1,24 @@
+node_modules/
+dist/
+cdk.out/
+cdk-outputs.json
+*.tsbuildinfo
+test-results/
+playwright-report/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Real family photos and voice notes never go in the repo
+/private-media/
+*.webm
+*.m4a
+*.ogg
+*.opus
+*.amr
+*.heic
+
+.DS_Store
+*.log

@@ -1,0 +1,12 @@
+{
+  "name": "@hometales/shared",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./fixtures/deshmukh": "./src/fixtures/deshmukh.ts"
+  },
+  "scripts": { "typecheck": "tsc -p ." },
+  "dependencies": { "zod": "4.6.7" }
+}
